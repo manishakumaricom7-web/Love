@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Sweet Billu 😙</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      overflow-x: hidden;
+    }
+
+    /* LOGIN */
+    #login {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(pink, purple);
+      flex-direction: column;
+      color: white;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      background: red;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* MAIN */
+    #main {
+      display: none;
+    }
+
+    header {
+      background-color: pink;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    nav {
+      background-color: #333;
+      text-align: center;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: yellow;
+    }
+
+    .hero {
+      height: 300px;
+      background: linear-gradient(pink, purple);
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+      font-size: 30px;
+    }
+
+    .content {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: lightpink;
+      padding: 20px;
+      margin: 10px;
+      display: inline-block;
+      width: 200px;
+      border-radius: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.1);
+      background: hotpink;
+    }
+
+    footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* HEARTS */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      color: red;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0); opacity: 1;}
+      100% {transform: translateY(-800px); opacity: 0;}
+    }
+  </style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>Enter Password 😙</h2>
+  <input type="password" id="pass">
+  <button onclick="check()">Login 💖</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<header>💖 Welcome Ziya 😙</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+</nav>
+
+<div class="hero">
+  I'm always with you 💕
+</div>
+
+<div class="content">
+  <h2>My Cute Cards 😄</h2>
+
+  <div class="card" onclick="showMsg('My Sweet Shifu 😘')">My Sweet Shifu 😘</div>
+  <div class="card" onclick="showMsg('You make me smile 😊')">You make me smile 😊</div>
+  <div class="card" onclick="showMsg('Forever Together 💞')">Forever Together 💞</div>
+
+</div>
+
+<footer>Made with love 😘</footer>
+
+</div>
+
+<script>
+function check() {
+  var p = document.getElementById("pass").value;
+  if (p === "Shifu") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    startHearts();
+  } else {
+    alert("Wrong Password 😢");
+  }
+}
+
+function showMsg(msg) {
+  alert(msg);
+}
+
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
